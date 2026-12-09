@@ -10,8 +10,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-      <Reference Include="Assembly-CSharp" Publicize="true" />
-      <Reference Include="Assembly-CSharp-firstpass" />
+      <Reference Include="Northwood.SCPSL" Publicize="true" />
+      <Reference Include="LabApi" />
+      <Reference Include="Utf8Json" />
+      <Reference Include="YamlDotNet" />
+      <Reference Include="DigitalDust" />
       <Reference Include="CommandSystem.Core" />
       <Reference Include="Mirror" />
       <Reference Include="Pooling" />
@@ -21,7 +24,6 @@
     </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Northwood.LabAPI" Version="1.1.7" />
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
   </ItemGroup>
 
