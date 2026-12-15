@@ -32,7 +32,7 @@ public class TrustFactorEntryPoint : Plugin<Config>
 
     public override Version RequiredApiVersion => LabApiProperties.CurrentVersion;
 
-    public override Version Version => new Version(1, 1, 1);
+    public override Version Version => new Version(1, 1, 2);
 
     public override void LoadConfigs()
     {
@@ -100,9 +100,7 @@ public class TrustFactorEntryPoint : Plugin<Config>
 
                 if (webRequest.result == UnityWebRequest.Result.Success)
                 {
-                    string receivedVer = webRequest.downloadHandler.text;
-
-                    if (formattedVersion != receivedVer)
+                    if (Version.TryParse(webRequest.downloadHandler.text, out Version? receivedVer) && receivedVer > Version)
                     {
                         Logger.Warn(Localization.GetLocalizedEntry(Localization.LangEntry.OutdatedVersionWarning)
                             .Replace("%CURRVER%", formattedVersion)
